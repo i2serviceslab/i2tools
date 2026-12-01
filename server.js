@@ -232,9 +232,15 @@ app.post('/api/contact', async (req, res) => {
 // ==============================================================
 // Friendly redirects for the 3 official i2 tools
 // ==============================================================
-app.get('/firmas', (req, res) => res.redirect(301, '/firmas/'));
+app.get('/firmas', (req, res, next) => {
+  if (req.path === '/firmas') return res.redirect(301, '/firmas/');
+  return next();
+});
 app.get('/generador-firmas', (req, res) => res.redirect(301, '/email-signatures/generador-firmas.html'));
-app.get('/vacantes', (req, res) => res.redirect(301, '/vacantes/'));
+app.get('/vacantes', (req, res, next) => {
+  if (req.path === '/vacantes') return res.redirect(301, '/vacantes/');
+  return next();
+});
 app.get('/generador-vacantes', (req, res) => res.redirect(301, '/generador-vacantes.html'));
 
 // Serve static assets from Vite's dist directory
